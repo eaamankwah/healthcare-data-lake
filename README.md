@@ -12,6 +12,7 @@
 - [Architecture](#-architecture)
   - [Architecture Diagram (Mermaid)](#architecture-diagram)
   - [Layer Breakdown](#layer-breakdown)
+- [Repository Structure](#-Repository-structure)
 - [Technology Stack](#-technology-stack)
 - [Design Principles](#-design-principles)
 - [Data Flow](#-data-flow)
@@ -32,13 +33,13 @@
 
 | Metric | Value |
 |--------|-------|
-| 🏥 Medical Facilities | 8,000+ |
-| 👥 Customers | ~1,100 |
-| 👨‍💼 Employees | ~370 |
-| 📦 Data Volume | 8 TB (SQL Server) |
-| 📁 Files per Day | 15,000,000 |
-| 🗜️ Zip Files per Day | 77,000 |
-| 📈 YoY Growth Rate | 15–20% |
+|  Medical Facilities | 8,000+ |
+|  Customers | ~1,100 |
+|  Employees | ~370 |
+|  Data Volume | 8 TB (SQL Server) |
+|  Files per Day | 15,000,000 |
+|  Zip Files per Day | 77,000 |
+|  YoY Growth Rate | 15–20% |
 
 Customers include **urgent care clinics, hospitals, nursing homes, emergency rooms, and critical care units** who use the platform to stay HIPAA-compliant, track patient health metrics, manage bed availability, and monitor admit/discharge records.
 
@@ -85,8 +86,8 @@ Migrate to a **fully open-source, on-premise Data Lake** built on the Apache Had
 
 ### Key Outcomes
 
-- ♾️ **Unlimited storage** on commodity hardware — scales to petabytes
-- ⚡ **Near-real-time ingestion** replacing nightly-only batch ETL
+-  **Unlimited storage** on commodity hardware — scales to petabytes
+-  **Near-real-time ingestion** replacing nightly-only batch ETL
 -  **Zero-downtime fault tolerance** via HDFS replication factor 3
 -  **ML/AI ready** — TensorFlow and Spark MLlib run natively on the lake
 -  **HIPAA compliant** — AES-256 encryption, Kerberos auth, Apache Ranger RBAC
@@ -281,6 +282,22 @@ flowchart TD
 | ⑤ | **Cross-cutting** | Security, HA, governance, monitoring | Ranger, Kerberos, ZooKeeper, Prometheus |
 
 ---
+
+## Repository Structure
+
+```
+healthcare-data-lake/
+├── diagrams/
+│   ├── DataLakeSolutionArchitectureDiagram.pdf
+│   └── DataLakeSolutionArchitectureDiagram_simplified.pdf
+├── reports/
+│   ├── DataLakeArchitectureDesign.pdf
+│   ├── DataLakeExecutivePresentation.pdf.             # Project presentation
+│   └── Enterprise_DataLake_Modernization_Report.pdf   # Renamed to remove spaces
+├── .gitignore                                         # Ensure .DS_Store is inside
+├── LICENSE                                            # Already present ✓
+└── README.md                                          # Update Project Deliverables table to .pdf names
+```
 
 ## Technology Stack
 
@@ -535,6 +552,10 @@ Schema-on-read    Time-travel        Business KPIs     Cold: 2+ yr
 | 1 | **Architecture Diagram** | End-to-end SVG/PNG diagram — all 4 layers, metadata location, tool names, data flows | `architecture_diagram_v2.svg` |
 | 2 | **Design Document** | 21-page technical proposal: requirements, principles, assumptions, all 4 layers with scaling plans, alternatives, security, hot/cold strategy | `design_document_v2.docx` |
 | 3 | **Executive Presentation** | 10-slide deck for CTO and leadership — data lake definition, components, DW vs DL comparison, business value, architecture, industry references | `datalake_presentation_v2.pptx` |
+
+A full write-up of the methodology, results framing and business value is available in [Healthcare Data Lake Report](reports/Enterprise_Datalake_Modernization_Report.pdf).
+
+A summary presentation of this modernization project is available in [Healthcare Data Lake Presentation](reports/DataLakeExecutivePresentation.pdf).
 
 ### Rubric Compliance Summary
 
